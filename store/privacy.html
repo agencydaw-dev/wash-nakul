@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية — وش ناكل</title>
+<meta name="description" content="سياسة الخصوصية لتطبيق وش ناكل — Privacy Policy for Wash Nakul">
+<!--
+  قبل النشر (BEFORE PUBLISHING):
+  1) استبدل كل support@example.com ببريدك الحقيقي.  Replace every support@example.com.
+  2) استبدل [OWNER_NAME] باسمك أو اسم المؤسسة.       Replace [OWNER_NAME].
+  3) مدة الاحتفاظ (30 يومًا) سياسة معلنة: لازم تطبّقها فعليًا (Firestore TTL أو دالة حذف مجدولة) أو تعدّل الرقم.
+     The 30-day retention is a stated policy: implement it (Firestore TTL / scheduled cleanup) or change the number.
+-->
+<style>
+  :root {
+    --bg: #FBF5F2; --card: #FFFFFF; --text: #2A1F1D; --muted: #6E615D;
+    --line: #EFE4DF; --brand: #F0443A; --brand2: #FF8A3D;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141016; --card: #1F1A22; --text: #F4EEEC; --muted: #B3A8A5; --line: #2E2732; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.75 "IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro", -apple-system, "Segoe UI", Tahoma, sans-serif;
+  }
+  header {
+    background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #fff;
+    padding: 40px 16px 56px; text-align: center;
+  }
+  .mark {
+    width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 12px;
+    background: rgba(255,255,255,.18); display: grid; place-items: center;
+    font-size: 40px; font-weight: 800; line-height: 1;
+  }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 6px 0 0; opacity: .9; }
+  main { max-width: 760px; margin: -32px auto 40px; padding: 0 16px; }
+  .card {
+    background: var(--card); border-radius: 22px; padding: 24px 22px; margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(60, 20, 10, .07); border: 1px solid var(--line);
+  }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 20px 0 4px; }
+  p, li { color: var(--text); }
+  .muted { color: var(--muted); font-size: 14px; }
+  ul { padding-inline-start: 22px; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: start; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  a { color: var(--brand); }
+  nav { text-align: center; margin: 8px 0 20px; }
+  nav a { margin: 0 8px; }
+  [lang="en"] { direction: ltr; text-align: left; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true">؟</div>
+  <h1>سياسة الخصوصية</h1>
+  <p>تطبيق «وش ناكل» · Privacy Policy</p>
+</header>
+
+<main>
+  <nav><a href="#ar">العربية</a> · <a href="#en">English</a></nav>
+
+  <!-- ===================== العربية ===================== -->
+  <section id="ar">
+    <div class="card">
+      <p class="muted">آخر تحديث: 26 نوفمبر 2026</p>
+      <p>«وش ناكل» تطبيق يساعد الأصدقاء يقررون وش ياكلون أو يشربون أو وين يروحون. هذه السياسة توضح وش البيانات اللي نجمعها، وليش، ومع مين نشاركها، وكيف تتحكم فيها. الجهة المسؤولة عن التطبيق: <strong>[OWNER_NAME]</strong>.</p>
+      <p>باختصار: <strong>ما تحتاج حساب، وما نطلب اسمك الحقيقي أو بريدك أو موقعك الدقيق.</strong></p>
+    </div>
+
+    <div class="card">
+      <h2>١. البيانات اللي نجمعها</h2>
+      <h3>أ) الغرف المشتركة (Firebase من Google)</h3>
+      <ul>
+        <li><strong>معرّف مجهول</strong>: عند استخدام الغرف ندخلك تلقائيًا بتسجيل دخول مجهول (Firebase Anonymous Authentication) يعطي جهازك رقمًا عشوائيًا، بدون اسم أو بريد.</li>
+        <li><strong>الاسم المستعار</strong> اللي تكتبه بنفسك، و<strong>اختياراتك</strong> (أعجبني / فيتو) داخل الغرفة، ورمز الغرفة (٤ أرقام) ووقت الإنشاء. يشوفها فقط أعضاء نفس الغرفة.</li>
+        <li>وضع «جوال واحد للكل» يشتغل على جهازك فقط ولا يُرسل الأسماء لأي خادم.</li>
+      </ul>
+      <h3>ب) الإعلانات (Google AdMob)</h3>
+      <ul>
+        <li>تعرض النسخة المجانية إعلانات بانر من Google AdMob. قد تجمع Google معرّفات الجهاز (مثل معرّف الإعلانات IDFA)، وبيانات التفاعل مع الإعلانات، وبيانات أداء وأعطال، وموقع تقريبي مستنتج من عنوان IP.</li>
+        <li><strong>التتبع بإذنك فقط:</strong> على iOS نطلب إذنك عبر نافذة «شفافية تتبع التطبيقات» (ATT). إذا رفضت، لا يُقرأ معرّف الإعلانات وتظهر لك إعلانات غير مخصصة.</li>
+        <li>مشتركو النسخة المميزة لا تظهر لهم إعلانات AdMob.</li>
+      </ul>
+      <h3>ج) المشتريات (RevenueCat و Apple)</h3>
+      <ul>
+        <li>تتم عمليات الشراء والاشتراك عبر Apple. نستخدم RevenueCat لمعرفة هل اشتراكك فعّال، وتستقبل RevenueCat معرّف مستخدم عشوائي (App User ID) وسجل المشتريات (المنتج، التاريخ، الحالة).</li>
+        <li><strong>لا نستلم ولا نخزن أي بيانات بطاقة أو دفع.</strong></li>
+      </ul>
+      <h3>د) نموذج «أضف مطعمك» (لأصحاب المطاعم فقط، اختياري)</h3>
+      <ul>
+        <li>إذا عبّيت النموذج نحفظ: اسم المطعم، المدينة، رقم الجوال، ونوع الأكل — للتواصل معك بخصوص الإعلان فقط.</li>
+      </ul>
+      <h3>هـ) القوائم المموّلة</h3>
+      <ul>
+        <li>بعض النتائج تعرض مطعمًا «مُموَّل» دفع مقابل الظهور. عرضها لا يرسل أي بيانات شخصية عنك للمطعم. إذا ضغطت «الموقع» أو «اطلب» ينفتح تطبيق أو موقع خارجي وتخضع لسياسة خصوصيته.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>٢. ليش نستخدم البيانات</h2>
+      <ul>
+        <li>تشغيل الغرف ومزامنة الاختيارات والدولاب بين الأجهزة.</li>
+        <li>تفعيل النسخة المميزة واسترجاع المشتريات.</li>
+        <li>عرض الإعلانات اللي تموّل النسخة المجانية.</li>
+        <li>الرد على طلبات المطاعم والدعم الفني.</li>
+      </ul>
+      <p>ما نبيع بياناتك الشخصية، وما نستخدمها لأي غرض غير المذكور.</p>
+    </div>
+
+    <div class="card">
+      <h2>٣. الجهات الخارجية</h2>
+      <div class="table-wrap">
+      <table>
+        <tr><th>الخدمة</th><th>الغرض</th><th>سياستها</th></tr>
+        <tr><td>Google Firebase (Auth, Firestore)</td><td>الغرف والتسجيل المجهول</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Google AdMob</td><td>الإعلانات</td><td><a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></td></tr>
+        <tr><td>RevenueCat</td><td>إدارة الاشتراكات</td><td><a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></td></tr>
+        <tr><td>Apple</td><td>الدفع والاشتراكات</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+      </table>
+      </div>
+      <p class="muted">قد تُعالج هذه الخدمات البيانات على خوادم خارج بلدك.</p>
+    </div>
+
+    <div class="card">
+      <h2>٤. مدة الاحتفاظ</h2>
+      <ul>
+        <li><strong>الغرف والأصوات والأسماء المستعارة تُحذف خلال 30 يومًا</strong> من آخر نشاط في الغرفة.</li>
+        <li>طلبات المطاعم تُحفظ طوال فترة التواصل التجاري، وتُحذف عند طلبك.</li>
+        <li>بيانات المشتريات تحتفظ بها RevenueCat و Apple حسب سياساتهما والمتطلبات النظامية.</li>
+        <li>بيانات الإعلانات تحتفظ بها Google حسب سياستها.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>٥. خياراتك وحقوقك</h2>
+      <ul>
+        <li><strong>التتبع:</strong> غيّر الإذن من الإعدادات ← الخصوصية والأمان ← التتبع.</li>
+        <li><strong>الإعلانات:</strong> اشترك في النسخة المميزة لإزالتها.</li>
+        <li><strong>الاشتراك:</strong> أدِره أو ألغه من إعدادات حساب Apple ← الاشتراكات.</li>
+        <li><strong>الحذف:</strong> احذف التطبيق لمسح المعرّف المجهول من جهازك، أو راسلنا لحذف أي بيانات مرتبطة بك.</li>
+        <li>يحق لك طلب نسخة من بياناتك أو تصحيحها أو حذفها وفق الأنظمة المعمول بها (منها نظام حماية البيانات الشخصية في المملكة العربية السعودية).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>٦. الأطفال</h2>
+      <p>التطبيق ليس موجّهًا للأطفال دون 13 سنة، ولا نجمع عن قصد بيانات شخصية منهم.</p>
+      <h2>٧. التغييرات</h2>
+      <p>قد نحدّث هذه السياسة، وننشر التاريخ الجديد أعلى الصفحة.</p>
+      <h2>٨. تواصل معنا</h2>
+      <p>البريد: <a href="mailto:support@example.com">support@example.com</a> <span class="muted">(استبدله ببريدك)</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== English ===================== -->
+  <section id="en" lang="en">
+    <div class="card">
+      <h2>Privacy Policy — Wash Nakul</h2>
+      <p class="muted">Last updated: November 26, 2026</p>
+      <p>Wash Nakul ("what shall we eat?") helps friends decide what to eat, drink or where to go. This policy explains what data we collect, why, who we share it with, and your choices. The app is operated by <strong>[OWNER_NAME]</strong>.</p>
+      <p>In short: <strong>no account is needed, and we never ask for your real name, email or precise location.</strong></p>
+    </div>
+
+    <div class="card">
+      <h2>1. Data we collect</h2>
+      <h3>a) Shared rooms (Google Firebase)</h3>
+      <ul>
+        <li><strong>Anonymous ID:</strong> rooms use Firebase Anonymous Authentication, which assigns your device a random identifier with no name or email.</li>
+        <li>The <strong>nickname</strong> you type, your <strong>picks</strong> (like / veto) in a room, the 4-digit room code and timestamps. Only members of the same room can see them.</li>
+        <li>"One phone for all" mode runs entirely on your device; names are not sent to any server.</li>
+      </ul>
+      <h3>b) Advertising (Google AdMob)</h3>
+      <ul>
+        <li>The free version shows banner ads from Google AdMob. Google may collect device identifiers (such as the IDFA), ad interaction data, diagnostics, and approximate location derived from your IP address.</li>
+        <li><strong>Tracking only with permission:</strong> on iOS we ask via App Tracking Transparency. If you decline, the IDFA is not accessed and you see non-personalized ads.</li>
+        <li>Premium subscribers see no AdMob ads.</li>
+      </ul>
+      <h3>c) Purchases (RevenueCat &amp; Apple)</h3>
+      <ul>
+        <li>Purchases are processed by Apple. RevenueCat tells the app whether your subscription is active and receives a random App User ID and your purchase history (product, date, status).</li>
+        <li><strong>We never receive or store card or payment details.</strong></li>
+      </ul>
+      <h3>d) "Add your restaurant" form (restaurant owners only, optional)</h3>
+      <ul><li>If submitted we store the restaurant name, city, phone number and cuisine, used only to contact you about advertising.</li></ul>
+      <h3>e) Sponsored listings</h3>
+      <ul><li>Some results show a "Sponsored" restaurant that paid to appear. Showing it sends no personal data about you to the restaurant. Tapping "Location" or "Order" opens an external app or site governed by its own policy.</li></ul>
+    </div>
+
+    <div class="card">
+      <h2>2. How we use data</h2>
+      <ul>
+        <li>To run rooms and sync picks and the wheel across devices.</li>
+        <li>To unlock Premium and restore purchases.</li>
+        <li>To show ads that fund the free version.</li>
+        <li>To respond to restaurant requests and support.</li>
+      </ul>
+      <p>We do not sell your personal data.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Third parties</h2>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Service</th><th>Purpose</th><th>Policy</th></tr>
+        <tr><td>Google Firebase (Auth, Firestore)</td><td>Rooms, anonymous sign-in</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Google AdMob</td><td>Ads</td><td><a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></td></tr>
+        <tr><td>RevenueCat</td><td>Subscriptions</td><td><a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></td></tr>
+        <tr><td>Apple</td><td>Payments</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+      </table>
+      </div>
+      <p class="muted">These services may process data on servers outside your country.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Retention</h2>
+      <ul>
+        <li><strong>Rooms, votes and nicknames are deleted within 30 days</strong> of the room's last activity.</li>
+        <li>Restaurant requests are kept for the duration of the business conversation and deleted on request.</li>
+        <li>Purchase records are retained by RevenueCat and Apple under their policies and legal requirements.</li>
+        <li>Advertising data is retained by Google under its policy.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Your choices and rights</h2>
+      <ul>
+        <li><strong>Tracking:</strong> Settings → Privacy &amp; Security → Tracking.</li>
+        <li><strong>Ads:</strong> subscribe to Premium to remove them.</li>
+        <li><strong>Subscriptions:</strong> manage or cancel in your Apple Account → Subscriptions.</li>
+        <li><strong>Deletion:</strong> deleting the app removes the anonymous ID from your device; email us to delete any data linked to you.</li>
+        <li>You may request access, correction or deletion of your data under applicable law (including Saudi Arabia's Personal Data Protection Law, and GDPR/CCPA where applicable).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>6. Children</h2>
+      <p>The app is not directed to children under 13 and we do not knowingly collect their personal data.</p>
+      <h2>7. Changes</h2>
+      <p>We may update this policy and will post the new date at the top.</p>
+      <h2>8. Contact</h2>
+      <p>Email: <a href="mailto:support@example.com">support@example.com</a> <span class="muted">(replace with your address)</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 وش ناكل · <a href="support.html">الدعم / Support</a></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // rooms/{code}: { mode, host, round, revealed, spin, at }
+    match /rooms/{code} {
+      function validRoom(d) {
+        return d.keys().hasOnly(['mode', 'host', 'round', 'revealed', 'spin', 'at', 'expireAt'])
+          && d.mode is string && d.mode.size() <= 20
+          && d.host is string
+          && d.round is int && d.round >= 1
+          && d.revealed is bool
+          && (d.spin == null || (d.spin is map && d.spin.keys().hasOnly(['pick', 'j', 'n'])
+                && d.spin.pick is int && d.spin.n is int && d.spin.j is number))
+          && d.at is timestamp;
+      }
+      allow read: if signedIn();
+      allow create: if signedIn() && code.matches('^[0-9]{4}$')
+        && validRoom(request.resource.data) && request.resource.data.host == request.auth.uid;
+      // Anyone in the game can reveal / start a new round / spin; host and mode stay fixed
+      // unless the code is being reused for a brand-new room (round back to 1).
+      allow update: if signedIn() && validRoom(request.resource.data)
+        && (request.resource.data.round == 1
+            || (request.resource.data.mode == resource.data.mode && request.resource.data.host == resource.data.host));
+      allow delete: if false;
+    }
+
+    // votes/{uid}: { room, round, picks, done, name, at } — each person writes only their own.
+    match /votes/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['room', 'round', 'picks', 'done', 'name', 'at', 'expireAt'])
+        && request.resource.data.room is string && request.resource.data.room.size() <= 4
+        && request.resource.data.round is int
+        && request.resource.data.picks is map && request.resource.data.picks.size() <= 40
+        && request.resource.data.done is bool
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20;
+      allow delete: if signedIn() && uid == request.auth.uid;
+    }
+
+    // Paid listings, managed from the Firebase console only.
+    match /sponsored/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Restaurant sign-up leads: create-only, never readable from the app.
+    match /leads/{id} {
+      function str(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+      allow read, update, delete: if false;
+      allow create: if signedIn()
+        && request.resource.data.size() <= 12
+        && str(request.resource.data, 'name', 80) && str(request.resource.data, 'city', 60)
+        && str(request.resource.data, 'phone', 30) && str(request.resource.data, 'cuisine', 80)
+        && str(request.resource.data, 'type', 80) && str(request.resource.data, 'plan', 40)
+        && str(request.resource.data, 'note', 300);
+    }
+  }
+}

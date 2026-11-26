@@ -1,17 +1,26 @@
 {
   "expo": {
-    "name": "wash-nakul-app",
-    "slug": "wash-nakul-app",
+    "name": "وش ناكل",
+    "slug": "wash-nakul",
+    "scheme": "washnakul",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.daw.washnakul",
+      "buildNumber": "1",
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "ar",
+        "NSUserTrackingUsageDescription": "نستخدم هذا لعرض إعلانات أنسب لك. تقدر ترفض وتظهر لك إعلانات عامة."
+      }
     },
     "android": {
+      "package": "com.daw.washnakul",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F0443A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -19,7 +28,31 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FBF5F2",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "dark": { "backgroundColor": "#141016", "image": "./assets/splash-icon.png" }
+        }
+      ],
+      ["expo-localization", { "supportsRTL": true, "forcesRTL": true, "supportedLocales": { "ios": ["ar", "en"], "android": ["ar", "en"] } }],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "userTrackingUsageDescription": "نستخدم هذا لعرض إعلانات أنسب لك. تقدر ترفض وتظهر لك إعلانات عامة."
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true }
   }
 }
