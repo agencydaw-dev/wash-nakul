@@ -11,7 +11,9 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.daw.washnakul",
       "buildNumber": "1",
-      "config": { "usesNonExemptEncryption": false },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
         "NSUserTrackingUsageDescription": "نستخدم هذا لعرض إعلانات أنسب لك. تقدر ترفض وتظهر لك إعلانات عامة."
@@ -20,7 +22,7 @@
     "android": {
       "package": "com.daw.washnakul",
       "adaptiveIcon": {
-        "backgroundColor": "#F0443A",
+        "backgroundColor": "#FCC901",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -37,13 +39,32 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FBF5F2",
+          "backgroundColor": "#F4F1EA",
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
-          "dark": { "backgroundColor": "#141016", "image": "./assets/splash-icon.png" }
+          "dark": {
+            "backgroundColor": "#121212",
+            "image": "./assets/splash-icon.png"
+          }
         }
       ],
-      ["expo-localization", { "supportsRTL": true, "forcesRTL": true, "supportedLocales": { "ios": ["ar", "en"], "android": ["ar", "en"] } }],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true,
+          "supportedLocales": {
+            "ios": [
+              "ar",
+              "en"
+            ],
+            "android": [
+              "ar",
+              "en"
+            ]
+          }
+        }
+      ],
       [
         "react-native-google-mobile-ads",
         {
@@ -53,6 +74,8 @@
         }
       ]
     ],
-    "experiments": { "typedRoutes": true }
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

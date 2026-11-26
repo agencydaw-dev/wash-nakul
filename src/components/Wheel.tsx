@@ -39,7 +39,9 @@ export function Wheel({
   const [spinning, setSpinning] = useState(false);
   const [landed, setLanded] = useState<Item | null>(null);
 
-  const palette = [c.brand, c.brand2, c.plum, c.rose, c.yes];
+  // ضوء yellow and charcoal, broken by the app's chili and orange; label colour follows the slice
+  const palette = [c.brand, c.accent, "#2B2A27", c.accent2, c.plum];
+  const inkAt = (i: number) => (colorAt(i) === c.brand ? c.brandInk : "#FFFFFF");
   const colorAt = (i: number) =>
     // avoid the last slice matching the first one at the wrap
     i === n - 1 && n > 1 && i % palette.length === 0 ? palette[2] : palette[i % palette.length];
@@ -111,7 +113,7 @@ export function Wheel({
                 <SvgText
                   x={n === 1 ? R : s.lx}
                   y={(n === 1 ? R * 0.55 : s.ly) + s.fs * 0.35}
-                  fill="#fff"
+                  fill={inkAt(s.i)}
                   fontSize={s.fs}
                   fontFamily={fonts.semibold}
                   textAnchor="middle"
@@ -143,7 +145,7 @@ export function Wheel({
             elevation: 4,
           }}
         >
-          <Text style={{ fontFamily: fonts.display, fontSize: hub * 0.5, lineHeight: hub * 0.75, color: c.brand }}>؟</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: hub * 0.5, lineHeight: hub * 0.75, color: c.accent }}>؟</Text>
         </View>
 
         {/* Pointer */}

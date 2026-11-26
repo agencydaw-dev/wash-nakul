@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate every app icon / splash asset for «وش ناكل».
 
-Brand: chili red #F0443A -> orange #FF8A3D diagonal gradient, white «؟» (U+061F).
+Brand: ضوء yellow #FCC901 -> amber #FFB400 diagonal gradient, ضوء-black «؟» (U+061F).
 Re-run any time:  python3 scripts/make-icons.py
 Needs Pillow (>= 10). Uses SF Arabic Rounded (ships with macOS); falls back to a
 mirrored Latin "?" from a bold font when no Arabic font is found.
@@ -11,9 +11,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-RED = (0xF0, 0x44, 0x3A)
-ORANGE = (0xFF, 0x8A, 0x3D)
+RED = (0xFC, 0xC9, 0x01)  # gradient start (ضوء yellow)
+ORANGE = (0xFF, 0xB4, 0x00)  # gradient end (amber)
 WHITE = (255, 255, 255)
+INK = (0x12, 0x12, 0x12)
 SS = 4  # supersampling factor for shape edges
 
 ARABIC_FONTS = [
@@ -87,8 +88,8 @@ def fast_gradient(size):
     return small.resize(size, Image.BICUBIC)
 
 
-def paste_glyph(canvas, glyph_h, center=None, shadow=True):
-    """Paste white «؟» (optically centred) onto RGBA/RGB canvas."""
+def paste_glyph(canvas, glyph_h, center=None, shadow=True, color=INK):
+    """Paste the «؟» (optically centred) onto RGBA/RGB canvas."""
     W, H = canvas.size
     m = glyph_mask(glyph_h)
     cx, cy = center or (W // 2, H // 2)
@@ -99,8 +100,8 @@ def paste_glyph(canvas, glyph_h, center=None, shadow=True):
         sh.paste(m, (x, y + max(2, glyph_h // 60)))
         sh = sh.filter(ImageFilter.GaussianBlur(max(1, glyph_h // 40)))
         sh = sh.point(lambda v: v * 0.22)
-        canvas.paste(Image.new(canvas.mode, canvas.size, (120, 20, 10) + ((255,) if canvas.mode == "RGBA" else ())), (0, 0), sh)
-    white = Image.new(canvas.mode, m.size, WHITE + ((255,) if canvas.mode == "RGBA" else ()))
+        canvas.paste(Image.new(canvas.mode, canvas.size, (150, 100, 0) + ((255,) if canvas.mode == "RGBA" else ())), (0, 0), sh)
+    white = Image.new(canvas.mode, m.size, color + ((255,) if canvas.mode == "RGBA" else ()))
     canvas.paste(white, (x, y), m)
     return canvas
 
@@ -145,7 +146,7 @@ def main():
     fg.save(ASSETS / "android-icon-foreground.png", optimize=True)
 
     mono = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
-    paste_glyph(mono, round(432 * 0.40), shadow=False)
+    paste_glyph(mono, round(432 * 0.40), shadow=False, color=WHITE)
     mono.save(ASSETS / "android-icon-monochrome.png", optimize=True)
 
     # Favicon

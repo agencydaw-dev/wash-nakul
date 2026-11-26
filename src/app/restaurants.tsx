@@ -117,7 +117,7 @@ export default function Restaurants() {
           </Pressable>
         </View>
 
-        <Text style={[styles.kicker, { color: c.brand }]}>لأصحاب المطاعم</Text>
+        <Text style={[styles.kicker, { color: c.accent }]}>لأصحاب المطاعم</Text>
         <Text style={[styles.title, { color: c.ink }]}>خل مطعمك يطلع للشلة لحظة القرار</Text>
         <Text style={[styles.sub, { color: c.muted }]}>
           لما تختار الشلة نوع الأكل، نعرض مطعمك تحت النتيجة مباشرة مع زر الموقع والطلب.
@@ -147,7 +147,7 @@ export default function Restaurants() {
                     <Text style={[styles.planDesc, { color: c.muted }]}>{p.desc}</Text>
                   </View>
                   <View style={{ alignItems: "flex-end" }}>
-                    <Text style={[styles.price, { color: on ? c.brand : c.ink }]}>{p.price}</Text>
+                    <Text style={[styles.price, { color: on ? c.accent : c.ink }]}>{p.price}</Text>
                     <Text style={[styles.per, { color: c.muted }]}>ر.س/شهر</Text>
                   </View>
                 </View>
@@ -246,7 +246,7 @@ function GradientButton({
       style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1, marginTop: space.md })}
     >
       <LinearGradient colors={[from, to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.gBtn}>
-        {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.gBtnTxt}>{title}</Text>}
+        {loading ? <ActivityIndicator color="#121212" /> : <Text style={styles.gBtnTxt}>{title}</Text>}
       </LinearGradient>
     </Pressable>
   );
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
   chipTxt: { fontFamily: fonts.medium, fontSize: 13 },
   error: { fontFamily: fonts.semibold, fontSize: 13, marginTop: space.md },
   gBtn: { borderRadius: radius.lg, minHeight: 54, alignItems: "center", justifyContent: "center", paddingHorizontal: space.lg },
-  gBtnTxt: { fontFamily: fonts.bold, fontSize: 16, color: "#FFFFFF" },
+  gBtnTxt: { fontFamily: fonts.bold, fontSize: 16, color: "#121212" },
   success: { alignItems: "stretch", gap: space.xs },
   successEmoji: { fontSize: 44, textAlign: "center" },
   whatsapp: {

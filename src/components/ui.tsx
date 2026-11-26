@@ -39,6 +39,7 @@ export function Screen({
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
+      <Backdrop />
       {/* App bar */}
       <View
         style={{
@@ -48,7 +49,7 @@ export function Screen({
           flexDirection: "row",
           alignItems: "center",
           gap: space.sm,
-          backgroundColor: c.bg,
+          backgroundColor: "transparent",
         }}
       >
         <LinearGradient
@@ -57,7 +58,7 @@ export function Screen({
           end={{ x: 1, y: 1 }}
           style={{ width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center" }}
         >
-          <Text style={{ color: "#fff", fontFamily: fonts.display, fontSize: 20, lineHeight: 30 }}>؟</Text>
+          <Text style={{ color: c.brandInk, fontFamily: fonts.display, fontSize: 20, lineHeight: 30 }}>؟</Text>
         </LinearGradient>
         <Text style={{ fontFamily: fonts.display, fontSize: 21, lineHeight: 32, color: c.ink }}>وش ناكل</Text>
         <View style={{ flex: 1 }} />
@@ -134,7 +135,7 @@ export function Button({
 }) {
   const { c } = useTheme();
   const h = small ? 40 : 54;
-  const fg = variant === "primary" ? "#fff" : variant === "dark" ? c.bg : variant === "quiet" ? c.brand : c.ink;
+  const fg = variant === "primary" ? c.brandInk : variant === "dark" ? c.bg : variant === "quiet" ? c.accent : c.ink;
   const label = (
     <Text style={{ color: fg, fontFamily: fonts.bold, fontSize: small ? 14 : 16, lineHeight: small ? 22 : 26 }}>
       {title}
@@ -294,6 +295,18 @@ export function Segmented<K extends string>({
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+/** Calm screen background: a soft warm wash from the top and a faint ضوء-yellow glow, no hard edges. */
+export function Backdrop() {
+  const { c, dark } = useTheme();
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, overflow: "hidden" }}>
+      <LinearGradient colors={[c.bgTop, c.bg]} locations={[0, 0.55]} style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} />
+      <View style={{ position: "absolute", width: 460, height: 460, borderRadius: 230, top: -260, right: -140, backgroundColor: c.glow, opacity: dark ? 0.06 : 0.12 }} />
+      <View style={{ position: "absolute", width: 300, height: 300, borderRadius: 150, top: -170, right: -60, backgroundColor: c.glow, opacity: dark ? 0.05 : 0.1 }} />
     </View>
   );
 }

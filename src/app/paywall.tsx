@@ -133,22 +133,22 @@ export default function Paywall() {
                 const content = (
                   <View style={styles.pkgInner}>
                     <View style={{ flex: 1 }}>
-                      <Text style={[styles.pkgTitle, { color: best ? "#FFFFFF" : c.ink }]}>{label}</Text>
+                      <Text style={[styles.pkgTitle, { color: best ? c.brandInk : c.ink }]}>{label}</Text>
                       {!!period && (
-                        <Text style={[styles.pkgPeriod, { color: best ? "rgba(255,255,255,0.85)" : c.muted }]}>
+                        <Text style={[styles.pkgPeriod, { color: best ? "rgba(18,18,18,0.7)" : c.muted }]}>
                           {period}
                         </Text>
                       )}
                     </View>
                     {best && (
                       <View style={styles.badge}>
-                        <Text style={[styles.badgeTxt, { color: c.brand }]}>الأوفر</Text>
+                        <Text style={[styles.badgeTxt, { color: c.accentInk }]}>الأوفر</Text>
                       </View>
                     )}
                     {busy === p.identifier ? (
-                      <ActivityIndicator color={best ? "#FFFFFF" : c.brand} />
+                      <ActivityIndicator color={best ? c.brandInk : c.accent} />
                     ) : (
-                      <Text style={[styles.pkgPrice, { color: best ? "#FFFFFF" : c.ink }]}>{p.product.priceString}</Text>
+                      <Text style={[styles.pkgPrice, { color: best ? c.brandInk : c.ink }]}>{p.product.priceString}</Text>
                     )}
                   </View>
                 );
@@ -221,8 +221,8 @@ const styles = StyleSheet.create({
   closeTxt: { fontSize: 16, fontFamily: fonts.bold },
   hero: { borderRadius: radius.lg, paddingVertical: space.xxl, paddingHorizontal: space.xl, alignItems: "center" },
   heroEmoji: { fontSize: 40, marginBottom: space.xs },
-  heroTitle: { fontFamily: fonts.display, fontSize: 34, color: "#FFFFFF", textAlign: "center" },
-  heroSub: { fontFamily: fonts.medium, fontSize: 15, color: "rgba(255,255,255,0.9)", textAlign: "center", marginTop: space.xs },
+  heroTitle: { fontFamily: fonts.display, fontSize: 34, color: "#121212", textAlign: "center" },
+  heroSub: { fontFamily: fonts.medium, fontSize: 15, color: "rgba(18,18,18,0.75)", textAlign: "center", marginTop: space.xs },
   card: { borderRadius: radius.lg, padding: space.lg, marginTop: space.lg, gap: space.md },
   benefit: { flexDirection: "row", alignItems: "center", gap: space.md },
   iconCircle: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" },
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   pkgTitle: { fontFamily: fonts.bold, fontSize: 17 },
   pkgPeriod: { fontFamily: fonts.body, fontSize: 13, marginTop: 2 },
   pkgPrice: { fontFamily: fonts.displayBold, fontSize: 18 },
-  badge: { backgroundColor: "#FFFFFF", borderRadius: radius.pill, paddingHorizontal: space.sm, paddingVertical: 2 },
+  badge: { backgroundColor: "#E8432F", borderRadius: radius.pill, paddingHorizontal: space.sm, paddingVertical: 2 },
   badgeTxt: { fontFamily: fonts.bold, fontSize: 12 },
   disabled: { alignItems: "center" },
   disabledTxt: { fontFamily: fonts.bold, fontSize: 16 },

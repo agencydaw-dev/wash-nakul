@@ -56,7 +56,7 @@ function Confetti({ celebrateKey, width }: { celebrateKey: string; width: number
   }, [celebrateKey, pieces]);
 
   if (!play || !width) return null;
-  const colors = ["#FFFFFF", c.amber, "#FFE3C2", c.rose, "#FFD166"];
+  const colors = [c.ink, c.accent, "#FFFFFF", c.accent2, "#2B2A27"];
   return (
     <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, overflow: "hidden" }}>
       {pieces.map((p) => (
@@ -119,7 +119,7 @@ export function ResultView({
           end={{ x: 1, y: 1 }}
           style={{ borderRadius: radius.lg, padding: space.xl, alignItems: "center", gap: space.sm, overflow: "hidden" }}
         >
-          <Text style={{ color: "rgba(255,255,255,0.85)", fontFamily: fonts.semibold, fontSize: 14 }}>
+          <Text style={{ color: "rgba(18,18,18,0.7)", fontFamily: fonts.semibold, fontSize: 14 }}>
             {tie ? "تعادل! الأقرب:" : `${MODES[mode].q}؟ القرار:`}
           </Text>
           <View
@@ -127,7 +127,7 @@ export function ResultView({
               width: 84,
               height: 84,
               borderRadius: 42,
-              backgroundColor: "rgba(255,255,255,0.22)",
+              backgroundColor: "rgba(255,255,255,0.45)",
               alignItems: "center",
               justifyContent: "center",
             }}
@@ -135,12 +135,12 @@ export function ResultView({
             <Text style={{ fontSize: 44 }}>{winner.emoji}</Text>
           </View>
           <Text
-            style={{ color: "#fff", fontFamily: fonts.display, fontSize: 42, lineHeight: 60, textAlign: "center" }}
+            style={{ color: c.brandInk, fontFamily: fonts.display, fontSize: 42, lineHeight: 60, textAlign: "center" }}
             accessibilityRole="header"
           >
             {winner.name}
           </Text>
-          <Text style={{ color: "rgba(255,255,255,0.92)", fontFamily: fonts.medium, fontSize: 14, lineHeight: 22, textAlign: "center" }}>
+          <Text style={{ color: "rgba(18,18,18,0.78)", fontFamily: fonts.medium, fontSize: 14, lineHeight: 22, textAlign: "center" }}>
             {why(result, groupSize)}
           </Text>
           <Confetti celebrateKey={celebrateKey} width={cardW} />
@@ -155,7 +155,7 @@ export function ResultView({
             const pct = Math.round((r.likers.length / size) * 100);
             return (
               <View key={r.name} style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
-                <Text style={{ width: 18, fontFamily: fonts.bold, fontSize: 14, color: i === 0 ? c.brand : c.muted, textAlign: "center" }}>
+                <Text style={{ width: 18, fontFamily: fonts.bold, fontSize: 14, color: i === 0 ? c.accent : c.muted, textAlign: "center" }}>
                   {i + 1}
                 </Text>
                 <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: c.bg2, alignItems: "center", justifyContent: "center" }}>

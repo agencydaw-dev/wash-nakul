@@ -37,10 +37,10 @@ function ModeCard({ id, on, locked, onPress }: { id: ModeId; on: boolean; locked
         },
       ]}
     >
-      <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: on ? c.noBg : c.bg2, alignItems: "center", justifyContent: "center" }}>
+      <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: on ? c.brand + "33" : c.bg2, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ fontSize: 24, opacity: locked ? 0.55 : 1 }}>{m.icon}</Text>
       </View>
-      <Text style={{ fontFamily: fonts.bold, fontSize: 14, color: on ? c.brand : c.ink }}>{m.name}</Text>
+      <Text style={{ fontFamily: fonts.bold, fontSize: 14, color: c.ink }}>{m.name}</Text>
       {(on || locked) && (
         <View
           style={{
@@ -55,7 +55,7 @@ function ModeCard({ id, on, locked, onPress }: { id: ModeId; on: boolean; locked
             backgroundColor: on ? c.brand : c.bg2,
           }}
         >
-          <Text style={{ fontSize: on ? 11 : 10, color: "#fff", fontFamily: fonts.bold }}>{on ? "✓" : "🔒"}</Text>
+          <Text style={{ fontSize: on ? 11 : 10, color: on ? c.brandInk : "#fff", fontFamily: fonts.bold }}>{on ? "✓" : "🔒"}</Text>
         </View>
       )}
     </Pressable>
@@ -201,13 +201,13 @@ export default function Home() {
         </Pressable>
         {!isPremium && (
           <Pressable onPress={() => router.push("/paywall")} hitSlop={8}>
-            <Txt variant="small" style={{ color: c.brand }}>النسخة المميزة ✨</Txt>
+            <Txt variant="small" style={{ color: c.accent }}>النسخة المميزة ✨</Txt>
           </Pressable>
         )}
       </View>
 
       <Modal visible={quick} transparent animationType="fade" onRequestClose={() => setQuick(false)}>
-        <Pressable style={{ flex: 1, backgroundColor: "rgba(20,12,18,0.5)", justifyContent: "flex-end" }} onPress={() => setQuick(false)}>
+        <Pressable style={{ flex: 1, backgroundColor: "rgba(18,18,18,0.55)", justifyContent: "flex-end" }} onPress={() => setQuick(false)}>
           <Pressable
             onPress={() => {}}
             style={{
